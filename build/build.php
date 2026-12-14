@@ -121,6 +121,13 @@ $pageContent = str_replace(
   $pageContent
 );
 
+/* PROPERTIES */
+$pageContent = str_replace(
+  '{{SECTION_PROPERTIES}}',
+  file_get_contents($root . '/templates/sections/properties.html'),
+  $pageContent
+);
+
 
 
 /* ⭐⭐⭐ NEW: BUTTONS SECTION (inserted AFTER FORM) ⭐⭐⭐ */
@@ -299,7 +306,7 @@ if (!empty($config['testimonials']['items'])) {
 
     $index++;
   }
-}
+};
 
 $pageContent = str_replace(
   '{{TESTIMONIAL_ITEMS}}',
@@ -307,34 +314,95 @@ $pageContent = str_replace(
   $pageContent
 );
 
-/* ⭐ NEW: REVIEW SUMMARY COMPONENT ⭐ */
-$reviewHtml = file_get_contents(
-  $root . "/templates/components/reviews/review-summary.html"
+//**//PROPERTIES//**//
+
+$propertiesItems = '';
+$propertyTemplate = file_get_contents(
+  $root . "/templates/components/properties/{$config['design']['propertiesStyle']}.html"
 );
 
-if (!empty($config['reviews'])) {
-  $reviewHtml = str_replace(
-    [
-      '{{REVIEWS_AVERAGE}}',
-      '{{REVIEWS_TOTAL}}',
-      '{{REVIEWS_GOOGLE}}',
-      '{{REVIEWS_FACEBOOK}}',
-      '{{REVIEWS_CTA_LABEL}}',
-      '{{REVIEWS_CTA_LINK}}'
-    ],
-    [
-      $config['reviews']['averageRating'] ?? '',
-      ($config['reviews']['googleCount'] + $config['reviews']['facebookCount']),
-      $config['reviews']['googleCount'] ?? '',
-      $config['reviews']['facebookCount'] ?? '',
-      $config['reviews']['ctaLabel'] ?? '',
-      $config['reviews']['ctaLink'] ?? ''
-    ],
-    $reviewHtml
-  );
-}
+/* HEADER */
+$propertiesTitle = $config['properties']['title'] ?? '';
+$propertiesDescription = $config['properties']['description'] ?? '';
 
-$pageContent = str_replace('{{REVIEWS_SUMMARY}}', $reviewHtml, $pageContent);
+/* ITEMS */
+foreach ($config['properties']['items'] as $property) {
+
+  if (!$property['visible']) {
+    continue; // Skip hidden properties
+  }
+
+  $propertiesItems .= str_replace(
+    [
+      '{{PROPERTY_TITLE}}',
+      '{{PROPERTY_DESCRIPTION}}',
+      '{{PROPERTY_ADDRESS}}',
+      '{{PROPERTY_RENT}}',
+      '{{PROPERTY_BEDROOMS}}',  
+      '{{PROPERTY_BATHROOMS}}',
+      '{{PROPERTY_SUMMARY}}',
+      '{{PROPERTY_IMAGE}}',
+      '{{PROPERTY_URL}}'
+    ],
+    [
+      $property['title'],
+      $property['description'],
+      $property['address'],
+      $property['rent'],
+      $property['bedrooms'],
+      $property['bathrooms'],
+      $property['summary'],
+      $property['image'],
+      $property['url']
+
+    ],
+    $propertyTemplate
+  );
+};
+
+$pageContent =
+str_replace(
+
+  ['{{PROPERTIES_ITEMS}}',
+  '{{PROPERTIES_TITLE}}',
+  '{{PROPERTIES_DESCRIPTION}}'],
+  
+  [$propertiesItems,
+  $propertiesTitle,
+  $propertiesDescription],
+
+  $pageContent
+);
+
+
+/* ⭐ NEW: REVIEW SUMMARY COMPONENT ⭐ */
+// $reviewHtml = file_get_contents(
+//   $root . "/templates/components/reviews/review-summary.html"
+// );
+
+// if (!empty($config['reviews'])) {
+//   $reviewHtml = str_replace(
+//     [
+//       '{{REVIEWS_AVERAGE}}',
+//       '{{REVIEWS_TOTAL}}',
+//       '{{REVIEWS_GOOGLE}}',
+//       '{{REVIEWS_FACEBOOK}}',
+//       '{{REVIEWS_CTA_LABEL}}',
+//       '{{REVIEWS_CTA_LINK}}'
+//     ],
+//     [
+//       $config['reviews']['averageRating'] ?? '',
+//       ($config['reviews']['googleCount'] + $config['reviews']['facebookCount']),
+//       $config['reviews']['googleCount'] ?? '',
+//       $config['reviews']['facebookCount'] ?? '',
+//       $config['reviews']['ctaLabel'] ?? '',
+//       $config['reviews']['ctaLink'] ?? ''
+//     ],
+//     $reviewHtml
+//   );
+// }
+
+// $pageContent = str_replace('{{REVIEWS_SUMMARY}}', $reviewHtml, $pageContent);
 
 /* FAQ ITEMS */
 $faqHtml = '';
@@ -524,6 +592,14 @@ $replacements = [
   '{{CTA_PHONE}}' => $config['cta']['phone'] ?? '',
   '{{CTA_EMAIL}}' => $config['cta']['email'] ?? '',
   '{{CTA_NAME}}' => $config['cta']['name'] ?? '',
+
+  '{{PROPERTIES_ADDRESS}}' => $config['properties']['address'] ?? '',
+  '{{PROPERTIES_RENT}}' => $config['properties']['rent'] ?? '',
+  '{{PROPERTIES_BEDROOMS}}' => $config['properties']['bedrooms'] ?? '',
+  '{{PROPERTIES_BATHROOMS}}' => $config['properties']['bathrooms'] ?? '',
+  '{{PROPERTIES_SUMMARY}}' => $config['properties']['summary'] ?? '',
+  '{{PROPERTIES_IMAGE}}' => $config['properties']['image'] ?? '',
+  '{{PROPERTIES_URL}}' => $config['properties']['url'] ?? '',
 
   /* ⭐ NEW REVIEW TOKENS ⭐ */
   '{{REVIEWS_AVERAGE}}' => $config['reviews']['averageRating'] ?? '',

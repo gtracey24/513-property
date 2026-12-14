@@ -5,7 +5,7 @@
 
 body.theme-friendly {
   /* Typography */
-  --bs-body-font-family: 'Merriweather', serif;
+  --bs-body-font-family: "Merriweather", serif;
   font-size: 1.125rem;
   line-height: 1.65;
 
@@ -14,10 +14,20 @@ body.theme-friendly {
 }
 
 /* Headings */
-body.theme-friendly h1 { font-size: 2.75rem; line-height: 1.2; }
-body.theme-friendly h2 { font-size: 2.25rem; line-height: 1.25; }
-body.theme-friendly h3 { font-size: 1.75rem; }
-body.theme-friendly h4 { font-size: 1.35rem; }
+body.theme-friendly h1 {
+  font-size: 2.75rem;
+  line-height: 1.2;
+}
+body.theme-friendly h2 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+}
+body.theme-friendly h3 {
+  font-size: 1.75rem;
+}
+body.theme-friendly h4 {
+  font-size: 1.35rem;
+}
 
 /* Lead text */
 body.theme-friendly .lead {
@@ -28,7 +38,7 @@ body.theme-friendly .lead {
 /* Navigation (keeps white surface, no color override) */
 body.theme-friendly .navbar {
   background-color: var(--color-surface);
-  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
 }
 
 body.theme-friendly .nav-link {
@@ -50,7 +60,7 @@ body.theme-friendly .btn-primary {
 body.theme-friendly .btn-primary {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
-  box-shadow: 0 8px 20px rgba(59,130,246,0.25);
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
 }
 
 body.theme-friendly .btn-primary:hover {
@@ -60,8 +70,14 @@ body.theme-friendly .btn-primary:hover {
 
 /* Animations */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-scroll {
@@ -71,8 +87,14 @@ body.theme-friendly .btn-primary:hover {
 }
 
 @keyframes heroFloatIn {
-  0% { opacity: 0; transform: translateY(30px) scale(0.98); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .hero-animate {
@@ -106,7 +128,9 @@ body.theme-friendly .btn-primary:hover {
 }
 
 @media (max-width: 768px) {
-  .hero-image-rotator { height: 220px; }
+  .hero-image-rotator {
+    height: 220px;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -137,7 +161,7 @@ body.theme-friendly .btn-primary:hover {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.25);
+  background: rgba(0, 0, 0, 0.25);
   opacity: 0.25;
   transition: opacity 0.4s ease;
   z-index: 2;
@@ -158,7 +182,6 @@ body.theme-friendly .btn-primary:hover {
   z-index: 3;
 }
 
-
 .service-toggle {
   background: none;
   border: none;
@@ -167,7 +190,9 @@ body.theme-friendly .btn-primary:hover {
   text-align: left;
 }
 
-.service-card.open { border: none !important; }
+.service-card.open {
+  border: none !important;
+}
 
 .card-title {
   font-size: 1.9rem;
@@ -217,7 +242,7 @@ body.theme-friendly .btn-primary:hover {
    TESTIMONIAL SECTION
 ================================ */
 
-#testimonialCarousel .carousel-item-fb{
+#testimonialCarousel .carousel-item-fb {
   min-height: 320px; /* adjust as needed */
   display: flex;
   align-items: center;
@@ -225,17 +250,70 @@ body.theme-friendly .btn-primary:hover {
 }
 
 .testimonial-carousel-item-fb {
-  min-height: 260px;   /* adjust to your tallest review */
+  min-height: 260px; /* adjust to your tallest review */
   display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-
 @media (max-width: 768px) {
   #testimonialCarousel .carousel-item-fb {
     min-height: 260px;
   }
+}
+
+/* ================================
+   PROPERTIES SECTION
+================================ */
+
+.properties {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+}
+
+.properties-header {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.properties-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.properties-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.5rem;
+  /* margin: 0.5rem; */
+  border: #000 0.5px solid;
+
+}
+
+.properties-card img {
+  padding-bottom: 1rem;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.property-icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--theme-accent);
+  flex-shrink: 0;
 }
 
 /* ================================
@@ -271,8 +349,10 @@ body.theme-friendly .btn-primary:hover {
   border: none;
   background-color: var(--color-primary);
   color: #fff;
-  transition: background-color 0.25s ease, transform 0.2s ease;
-  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
 .sf-button:hover {
@@ -314,21 +394,26 @@ body.theme-friendly .btn-primary:hover {
   color: #fff !important;
 }
 
-
 .btn-primary.btn-lg.cta-pop {
-  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-dark)
+  );
   border: none;
   padding: 1rem 2rem;
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
-  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .btn-primary.btn-lg.cta-pop:hover {
   transform: translateY(-3px);
-  box-shadow: 0 14px 32px rgba(0,0,0,0.32);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
 }
 
 /* Wide vacancies section */
@@ -341,7 +426,7 @@ body.theme-friendly .btn-primary:hover {
 
 /* Title styling */
 .vacancies-title {
-  text-shadow: 0 3px 10px rgba(0,0,0,0.25);
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
 
 /* Embed container */
@@ -355,7 +440,6 @@ body.theme-friendly .btn-primary:hover {
 ============================================ */
 
 @media (max-width: 768px) {
-
   /* Make text centered on mobile */
   #tenants div,
   #owners div,
@@ -429,7 +513,6 @@ body.theme-friendly .btn-primary:hover {
    MOBILE HERO FIX — Friendly, readable, not huge
    ============================================ */
 @media (max-width: 768px) {
-
   /* Hero container spacing */
   .hero,
   .hero-friendly,
@@ -483,6 +566,3 @@ body.theme-friendly .btn-primary:hover {
     margin-top: 1rem;
   }
 }
-
-
-

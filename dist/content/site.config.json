@@ -9,7 +9,6 @@
     "canonical": "https://513solutions.net/property-management/",
     "ogImage": "/assets/images/og-image.png"
   },
-
   "design": {
     "theme": "friendly",
     "stylesheet": "friendly-startup.css",
@@ -26,6 +25,7 @@
     "headline": "Your property managed by the<br>513 Solutions team.",
     "subheadline": "Whether you live here or invest here, we make property management simple, responsive, and stress‑free.",
     "image": "assets/images/sarah.jpg",
+    "video": "assets/cityscape-1.mp4",
     "cta": [
       {
         "CTA_LABEL": "For Tenants",
@@ -269,7 +269,6 @@
         "summary": "2-bedroom, 1-bathroom apartment in Edwardsville, IL.",
         "url": "https://example.com/property-1",
         "visible": true
-        
       },
 
       {

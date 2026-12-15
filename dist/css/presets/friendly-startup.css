@@ -286,6 +286,7 @@ body.theme-friendly .btn-primary:hover {
   flex-direction: row;
   align-items: stretch;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 

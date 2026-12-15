@@ -145,10 +145,10 @@ $pageContent = str_replace(
 );
 
 foreach ($config['sections'] as $section) {
-    $sectionHtml = file_get_contents($root . "/templates/sections/" . $section['section']);
-    $sectionHtml = str_replace('{{SECTION_TITLE}}', $section['title'], $sectionHtml);
+  $sectionHtml = file_get_contents($root . "/templates/sections/" . $section['section']);
+  $sectionHtml = str_replace('{{SECTION_TITLE}}', $section['title'], $sectionHtml);
 
-    $pageContent = str_replace('{{' . $section['token'] . '}}', $sectionHtml, $pageContent);
+  $pageContent = str_replace('{{' . $section['token'] . '}}', $sectionHtml, $pageContent);
 }
 
 
@@ -306,7 +306,8 @@ if (!empty($config['testimonials']['items'])) {
 
     $index++;
   }
-};
+}
+;
 
 $pageContent = str_replace(
   '{{TESTIMONIAL_ITEMS}}',
@@ -338,7 +339,7 @@ foreach ($config['properties']['items'] as $property) {
       '{{PROPERTY_DESCRIPTION}}',
       '{{PROPERTY_ADDRESS}}',
       '{{PROPERTY_RENT}}',
-      '{{PROPERTY_BEDROOMS}}',  
+      '{{PROPERTY_BEDROOMS}}',
       '{{PROPERTY_BATHROOMS}}',
       '{{PROPERTY_SUMMARY}}',
       '{{PROPERTY_IMAGE}}',
@@ -358,21 +359,26 @@ foreach ($config['properties']['items'] as $property) {
     ],
     $propertyTemplate
   );
-};
+}
+;
 
 $pageContent =
-str_replace(
+  str_replace(
 
-  ['{{PROPERTIES_ITEMS}}',
-  '{{PROPERTIES_TITLE}}',
-  '{{PROPERTIES_DESCRIPTION}}'],
-  
-  [$propertiesItems,
-  $propertiesTitle,
-  $propertiesDescription],
+    [
+      '{{PROPERTIES_ITEMS}}',
+      '{{PROPERTIES_TITLE}}',
+      '{{PROPERTIES_DESCRIPTION}}'
+    ],
 
-  $pageContent
-);
+    [
+      $propertiesItems,
+      $propertiesTitle,
+      $propertiesDescription
+    ],
+
+    $pageContent
+  );
 
 
 /* ⭐ NEW: REVIEW SUMMARY COMPONENT ⭐ */
@@ -450,22 +456,22 @@ $pageContent = str_replace(
 
 foreach ($config['sections'] as $section) {
 
-    $itemsHtml = '';
-    $componentTemplate = file_get_contents($root . "/templates/components/" . $section['component']);
+  $itemsHtml = '';
+  $componentTemplate = file_get_contents($root . "/templates/components/" . $section['component']);
 
-    $items = $config[$section['jsonKey']] ?? [];
+  $items = $config[$section['jsonKey']] ?? [];
 
-    foreach ($items as $item) {
-        $itemHtml = $componentTemplate;
+  foreach ($items as $item) {
+    $itemHtml = $componentTemplate;
 
-        foreach ($item as $key => $value) {
-            $itemHtml = str_replace('{{' . $key . '}}', $value, $itemHtml);
-        }
-
-        $itemsHtml .= $itemHtml;
+    foreach ($item as $key => $value) {
+      $itemHtml = str_replace('{{' . $key . '}}', $value, $itemHtml);
     }
 
-    $pageContent = str_replace('{{' . $section['itemsToken'] . '}}', $itemsHtml, $pageContent);
+    $itemsHtml .= $itemHtml;
+  }
+
+  $pageContent = str_replace('{{' . $section['itemsToken'] . '}}', $itemsHtml, $pageContent);
 }
 
 
@@ -570,6 +576,8 @@ $replacements = [
   '{{HERO_SUBHEADLINE}}' => $config['hero']['subheadline'] ?? '',
   '{{HERO_CTA_LABEL}}' => $config['hero']['cta']['label'] ?? '',
   '{{HERO_CTA_URL}}' => $config['hero']['cta']['url'] ?? '',
+  '{{HERO_IMAGE}}' => $config['hero']['image'] ?? '',
+  '{{HERO_VIDEO}}' => $config['hero']['video'] ?? '',
 
   '{{ABOUT_VARIANT}}' => $config['about']['aboutVariant'] ?? '',
   '{{ABOUT_HEADLINE}}' => $config['about']['headline'] ?? '',
@@ -633,14 +641,16 @@ file_put_contents($distPath . '/index.html', $html);
  * ------------------------------------------------------------ */
 function copyDir(string $src, string $dst): void
 {
-  if (!is_dir($src)) return;
+  if (!is_dir($src))
+    return;
 
   if (!is_dir($dst)) {
     mkdir($dst, 0755, true);
   }
 
   foreach (scandir($src) as $file) {
-    if ($file === '.' || $file === '..') continue;
+    if ($file === '.' || $file === '..')
+      continue;
 
     $srcPath = "$src/$file";
     $dstPath = "$dst/$file";
@@ -662,13 +672,13 @@ copyDir($root . '/php', $distPath . '/php');
 $designCss = $config['design']['stylesheet'] ?? null;
 
 if ($designCss) {
-    $presetPath = $root . '/css/presets/' . $designCss;
+  $presetPath = $root . '/css/presets/' . $designCss;
 
-    if (!file_exists($presetPath)) {
-        echo "❌ ERROR: Selected preset not found: $presetPath\n";
-    } else {
-        echo "✔ Using preset: $designCss\n";
-    }
+  if (!file_exists($presetPath)) {
+    echo "❌ ERROR: Selected preset not found: $presetPath\n";
+  } else {
+    echo "✔ Using preset: $designCss\n";
+  }
 }
 
 echo "Build complete: dist/index.html generated\n";
